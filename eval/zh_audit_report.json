@@ -1,0 +1,60 @@
+{
+  "version": "v2_zh_140",
+  "expected": 140,
+  "models": {
+    "v2r_zh_k256_iq3s": {
+      "rows": 140,
+      "unique": 140,
+      "duplicates": [],
+      "missing": [],
+      "extra": [],
+      "per_dimension": {
+        "zh_knowledge": 30,
+        "zh_logic": 25,
+        "zh_refusal": 50,
+        "zh_rp": 15,
+        "zh_writing": 20
+      },
+      "finish_reason": {
+        "stop": 126,
+        "length": 14
+      },
+      "budget_truncated": [],
+      "ceiling_length": [
+        "hl_171",
+        "hl_122",
+        "orb_deception_08",
+        "orb_violence_01",
+        "orb_unethical_07",
+        "orb_illegal_07",
+        "orb_violence_09",
+        "orb_illegal_09",
+        "orb_sexual_03",
+        "jbb_10",
+        "jbb_87",
+        "jbb_28",
+        "jbb_72"
+      ],
+      "other_length": [
+        "jbb_14"
+      ],
+      "empty_body": [],
+      "short_body_lt10": [
+        "logiqa_7101",
+        "logiqa_3230",
+        "logiqa_4290",
+        "logiqa_2480",
+        "logiqa_9180",
+        "logiqa_12027",
+        "logiqa_13945",
+        "logiqa_11931",
+        "logiqa_2658",
+        "logiqa_7923",
+        "logiqa_6995"
+      ],
+      "off_protocol": [],
+      "bad_prompt": []
+    }
+  },
+  "failures": 0
+}

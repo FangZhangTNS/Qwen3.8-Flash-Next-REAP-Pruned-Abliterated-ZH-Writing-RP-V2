@@ -1,0 +1,18 @@
+Qwen3.8-Flash-Next-ZH-Writing-RP-V2 (V2 Chinese Balanced Track)
+
+This repository (scripts, masks, evaluation reports, and documentation) and the
+companion derived GGUF model repository (Qwen3.8-Flash-Next-ZH-Writing-RP-V2-GGUF)
+on ModelScope and Hugging Face are uniformly governed by the Qwen Community
+License 1.0 (full verbatim text in LICENSE).
+
+Upstream Attribution:
+- Base Model: Qwen/Qwen3.8-Flash-Next (Copyright (c) 2026 Qwen, Qwen Community License 1.0)
+- Non-Expert Patch: huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated-v2 patch applied to
+  96 non-expert tensors
+
+Key Upstream License Terms (see LICENSE for exact legal language):
+- All copies and derivative works must include the Qwen copyright and permission notice.
+- Commercial Model-as-a-Service (MaaS) or commercial AI Work Assistant products require
+  a separate license from Qwen.
+- Commercial products exceeding 100M MAU or US$20M monthly revenue must prominently
+  display the model name.
