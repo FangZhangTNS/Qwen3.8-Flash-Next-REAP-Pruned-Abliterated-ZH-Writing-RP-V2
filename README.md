@@ -1,10 +1,10 @@
-# Qwen3.8-Flash-Next-ZH-Writing-RP-V2
+# Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-ZH-Writing-RP-V2
 
-> [English Technical Overview (README_EN.md)](README_EN.md) | [中文轨 5 模型盲评报告](docs/BENCHMARK_REPORT_ZH.md) | [English Track Repo (V2-EN)](https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-EN-Writing-RP-V2) | [V1 仓库（24G + 8G 显存适用）](https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP)
+> [English Technical Overview (README_EN.md)](README_EN.md) | [中文轨 5 模型盲评报告](docs/BENCHMARK_REPORT_ZH.md) | [Hugging Face GGUF](https://huggingface.co/FangZhang5959/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-ZH-Writing-RP-V2-GGUF) | [系列模型合集](https://huggingface.co/collections/FangZhang5959/qwen38-flash-next-reap-pruned-writing-and-rp-6b10982e97635bffcb628d09) | [English Track Repo (V2-EN)](https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-EN-Writing-RP-V2) | [V1 仓库（24G + 8G 显存适用）](https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP)
 
-面向 **Qwen3.8-Flash-Next**（48 层，每层 512 路由专家 -> 剪枝至 **256** 或 **192** 专家，top-10 不变；底座为 `Qwen/Qwen3.8-Flash-Next` 叠加 `huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated-v2` 96 个非专家张量补丁）的 **V2 中文均衡轨（`V2-ZH`）四档全稠密保护量化发布仓库**。
+专为家用 32G/48G 电脑本地跑**中文文学写作与酒馆（SillyTavern）角色扮演**打造的去审查、零训练 REAP 专家剪枝与全稠密保护量化发布仓库：**主动砍掉写代码能力与其他语种冗余专家**（`Qwen3.8-Flash-Next` 48 层，每层 512 路由专家 -> 剪枝至 **256** 或 **192** 专家，top-10 不变；底座为 `Qwen/Qwen3.8-Flash-Next` 叠加 `huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated-v2` 96 个非专家张量补丁）。
 
-与 V1 专注 24G+8G 纯中文写作/RP 不同，**V2 中文轨**按 **写作（35%）> RP（30%）> 世界知识（20%）> 逻辑推理（15%）** 四维均衡校准（独立英文轨见 [Qwen3.8-Flash-Next-EN-Writing-RP-V2](https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-EN-Writing-RP-V2)），把专家段压缩 50%–62.5%，面向 32G–64G 消费级电脑实现 3-bit/4-bit 高精度零落盘运行。
+与 V1 专注 24G+8G 纯中文写作/RP 不同，**V2 中文轨**按 **写作（35%）> RP（30%）> 世界知识（20%）> 逻辑推理（15%）** 四维均衡校准（独立英文轨见 [Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-EN-Writing-RP-V2](https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-EN-Writing-RP-V2)），把专家段压缩 50%–62.5%，面向 32G–64G 消费级电脑实现 3-bit/4-bit 高精度零落盘运行。
 
 ---
 
@@ -12,7 +12,7 @@
 
 1. **不加 64G 内存、不换 24G 显卡，告别 SSD 换出龟速与 1-bit 降智**：未剪枝 512 专家 `Qwen3.8-Flash-Next`（含各类微调版）在 Q3/Q4 体积高达 `72–104 GiB`，32G 机靠 SSD 换出硬跑仅约 `2.5–10 tok/s`，退到 1-bit/2-bit 则文笔严重受损；稠密 27B–31B 模型则需 24G 显存卡。V2-ZH 将专家段压进 **`20.47–30.47 GiB`**，配合 Strata PLE 固态直读，让 **32G+8G / 32G+12G / 32G+16G / 48G+16G** 首次实现 **3-bit/4-bit 专家 100% 驻留 VRAM+RAM、0 专家读盘**（48G+16G 实测 `48.7–78.4 tok/s`，4K 预填充 `2,011–2,434 tok/s`）。
 2. **体积砍半，核心维度未见明显退化（95% 置信区间与未剪枝 512 锚点持平）**：在同源 5 模型 × 140 题盲评（锚点 `base_huihui512_iq4xs = 1500`）中，64G+ 旗舰 **`zh-k256-IQ4_XS`** 综合 `1525`（`95% CI [1467, 1585]`）、逻辑 `60.0%`、`0.0%` 过拒；48G+16G 零落盘甜点 **`zh-k256-IQ3_S`** 综合 `1503`（`95% CI [1451, 1556]`）、写作分项 `1594`、知识 `40.0%`、逻辑 `60.0%`，两档 K256 在 35 道写作与 RP 生产题上均为 **`0 空回复 / 0 复读 / 0 截断`**（注：因单轨写作 20 + RP 15 样本量较小且外部裁判 `deepseek-v4.1-flash` 本身非强写作模型，95% CI 均覆盖 1500，仅说明与 512 锚点无明显退化，不解释为超越原版）。
-3. **从偏科刀进化为均衡主力，且中英独立拆轨**：相比 V1 偏科路线（逻辑与知识大幅回落），V2-ZH 将 LogiQA2 拉回 **100%**、中文逻辑维持在 **60.0%**（锚点 `56.0%`），并把不用的代码与异语专家位腾给中文写作、RP、常识与逻辑（英文创作请直接用独立校准的 [V2-EN 仓库](https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-EN-Writing-RP-V2)）。
+3. **从偏科刀进化为均衡主力，且中英独立拆轨**：相比 V1 偏科路线（逻辑与知识大幅回落），V2-ZH 将 LogiQA2 拉回 **100%**、中文逻辑维持在 **60.0%**（锚点 `56.0%`），并把不用的代码与异语专家位腾给中文写作、RP、常识与逻辑（英文创作请直接用独立校准的 [V2-EN 仓库](https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-EN-Writing-RP-V2)）。
 4. **全稠密保护 + 真 Super Experts + 开箱免模板**：全 48 层 `hc_*`、`output_hc_*`、`ssm_(alpha|beta)`、`ple_(key|value)` 锁 `BF16`（388 张量），`attn_*`、`ssm_out`、`ffn_*_shexp`、`token_embd` 锁 `Q8_0`（301 张量），`output.weight` 为 `Q6_K`，`IQ3_S` 首尾 8 层专家保护为 `IQ4_XS`（Strata `96 exact / 0 rounded`）；白名单保护 47 个中文 attention-sink Super Experts；内嵌移除 `{%- generation %}` 的修复对话模板，**`llama.cpp` / LM Studio / koboldcpp / Strata 均无需 `--chat-template-file`**，同时完整保留 262K 上下文与视觉多模态（可选 `mmproj`）。
 5. **诚实边界与硬件分工**：V2-ZH 仍非编程或全科百科模型（代码能力已主动裁剪，冷门百科 33%–40% 低于原版 70%）；24G+8G 机型请继续使用 [V1 仓库](https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP) 的 `K128`。
 
@@ -47,10 +47,10 @@
 把下面整段提示词发给你常用的本地智能体工具（或支持本地命令执行的桌面助手），它会自动读取本仓库与 Strata 文档、检测本机硬件、帮你选档、给出下载链接并完成部署与验收：
 
 ```text
-请帮我在这台电脑上本地部署 Qwen3.8-Flash-Next-ZH-Writing-RP-V2（V2 中文轨）模型，严格按以下步骤执行：
+请帮我在这台电脑上本地部署 Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-ZH-Writing-RP-V2（V2 中文轨）模型，严格按以下步骤执行：
 
 1. 先查官方最新文档：
-   - 读取 https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP-V2 （重点看 README.md 的硬件分工表、48G+16G 首选 zh-k256-IQ3_S、Strata 32G 内存必用 --kv-resident 20480 与 32G+8G 关 MTP 保留 --spec 2 的避坑说明）。
+   - 读取 https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-ZH-Writing-RP-V2 （重点看 README.md 的硬件分工表、48G+16G 首选 zh-k256-IQ3_S、Strata 32G 内存必用 --kv-resident 20480 与 32G+8G 关 MTP 保留 --spec 2 的避坑说明）。
    - 读取 https://github.com/Niko1221/Strata 核对最新版 Strata 桌面端 App 与引擎安装方式（Strata 桌面端可直接导入下载好的 .gguf 并自动生成运行所需的 pack）。
 2. 先检测我本机硬件配置，再给推荐方案：
    - 检测操作系统、CPU、总内存与当前可用内存、显卡型号与显存、以及最快 NVMe 固态硬盘剩余空间。
@@ -64,8 +64,8 @@
    - 补充：如果我有 64G+ 内存、大显存或 Mac 统一内存，也告知我全部 V2 GGUF 已内置修复后的对话模板，可直接用 llama.cpp / LM Studio / koboldcpp 加载，无需额外 --chat-template-file。
 4. 列出以下全部三个渠道的直链和对应 SHA-256 校验值（国内用户首选魔搭 ModelScope 免梯子直连，次选 HF-Mirror，仅海外网络或大流量代理选 Hugging Face），并给出两个明确选项等我确认（单文件 52.7–62.7 GiB，未经确认不要直接开下）：
    - 魔搭 ModelScope（国内首选）：https://modelscope.cn/models/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP-V2-GGUF
-   - HF-Mirror（国内次选）：https://hf-mirror.com/FangZhang5959/Qwen3.8-Flash-Next-ZH-Writing-RP-V2-GGUF
-   - Hugging Face：https://huggingface.co/FangZhang5959/Qwen3.8-Flash-Next-ZH-Writing-RP-V2-GGUF
+   - HF-Mirror（国内次选）：https://hf-mirror.com/FangZhang5959/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-ZH-Writing-RP-V2-GGUF
+   - Hugging Face：https://huggingface.co/FangZhang5959/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-ZH-Writing-RP-V2-GGUF
    - **选项 1（优先推荐：我自己下载）**：我用上面的直链通过 IDM / Motrix / 迅雷 / 浏览器自行下载到 NVMe 固态硬盘，下完把文件路径发给你，你负责 SHA-256 校验与后续部署。
    - **选项 2（你帮我直接多并发下载）**：先核对目标 NVMe 盘剩余空间 >= 130 GiB（为分片合并留余量）；国内网络默认走魔搭或 HF-Mirror；严禁对 50+ GiB 模型用单线程 curl / Invoke-WebRequest / wget，按以下优先级多线程断点续传：
      (a) 优先用已安装的 aria2c（aria2c -x 16 -s 16 -k 1M -c）或 IDM；若未安装且征得我同意可安装 aria2c；
@@ -86,7 +86,7 @@
 ## V2 中文轨模型仓库（四档 GGUF，魔搭国内优先 + Hugging Face 同步）
 
 - **魔搭 ModelScope（国内免梯子）**：https://modelscope.cn/models/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP-V2-GGUF
-- **Hugging Face / 国内镜像**：[HF](https://huggingface.co/FangZhang5959/Qwen3.8-Flash-Next-ZH-Writing-RP-V2-GGUF) / [HF-Mirror](https://hf-mirror.com/FangZhang5959/Qwen3.8-Flash-Next-ZH-Writing-RP-V2-GGUF)
+- **Hugging Face / 国内镜像**：[HF](https://huggingface.co/FangZhang5959/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-ZH-Writing-RP-V2-GGUF) / [HF-Mirror](https://hf-mirror.com/FangZhang5959/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-ZH-Writing-RP-V2-GGUF)
 
 | 档位 | 文件名 | 保留专家 | 总大小 | 专家段 | PLE 段 | 严格 0 落盘硬件门槛 | SHA-256 |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
@@ -206,6 +206,14 @@ llama-server \
 | **`V2-zh-k192-IQ3_S`** | 1481 `[1428,1537]` | 1470 | 1467（73.1 / 47.5%） | **1595**（8.20） | 26.7% | 48.0%（**100.0%** / 7.1%） | **0.0%** / 28.0% | 3 / 15（**0 / 0**） |
 
 - **诚实边界与评测局限**：单轨写作（20 题）+ RP（15 题）样本量有限，AB/BA 换位存在一定位置翻转率，且外部盲评裁判 `deepseek-v4.1-flash` 本身非强写作模型，因此 `k256` 两档（95% CI 均覆盖 1500）仅能说明写作/RP/逻辑较 512 锚点无明显退化，不构成“超越原版”的依据；`zh-k256-IQ3_S` 中文世界知识达 **40.0%**（全 6 大类均非零），但较未剪枝锚点（70.0%）仍有明显折损，不面向代码开发或严谨事实检索；`K128` 与可选工具循环校准均因留出 KL 劣化超阈值被数据裁决淘汰。
+
+---
+
+## 常见问题（FAQ）
+
+- **为什么主动砍掉写代码和其他语言，而不是把原版 512 专家量化到 1-bit/2-bit？** 在 32G/48G 家用电脑上，未剪枝 512 专家的 Q3/Q4 模型（72–104 GiB）必须靠 SSD 换出硬跑（约 2.5–10 tok/s），而强压到 1-bit/2-bit 会明显损毁文笔和长对话连贯性。用纯中文写作/RP/知识/逻辑语料做 REAP 剪枝砍掉 50%–62.5% 的代码和异语专家后，既能保住 `IQ3_S`/`IQ4_XS` 专家位宽与全稠密 BF16/Q8_0 精度，又能在 32G/48G 机器上实现 0 专家读盘；代价是主动放弃编程与非中文多语能力。
+- **与社区其他 Qwen3.8-Flash-Next REAP 剪枝版有什么区别？** 社区主流 REAP 版（`sh0wie REAP-288`、`ISTA-DASLab GSQ-RCO-Coder`、`AnonimousA`、`90-008`）面向英文代码、Agent 工具调用或日语运维校准，顺带裁掉了中文写作与 RP 专家；本项目反向校准，专门保留中文文学写作、角色扮演、常识与逻辑能力，同时保留去审查补丁（0% 过拒）。
+- **能直接接 SillyTavern（酒馆）、LM Studio、koboldcpp、llama.cpp 或 Strata 吗？** 可以。全部 4 档 GGUF 已在元数据内嵌修复后的对话模板（移除 `{%- generation %}`），无需外挂 `--chat-template-file`，启动 Strata 或 `llama-server` 后通过 OpenAI 兼容接口直接接入酒馆。
 
 ---
 

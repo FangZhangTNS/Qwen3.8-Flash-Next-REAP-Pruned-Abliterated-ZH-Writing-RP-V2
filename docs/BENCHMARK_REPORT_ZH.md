@@ -1,6 +1,6 @@
 # V2 中文轨盲评报告（5 模型 × 140 题）
 
-> [English Report](BENCHMARK_REPORT_EN.md) | [返回主页](../README.md) | [英文轨独立仓库 (V2-EN)](https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-EN-Writing-RP-V2)
+> [English Report](BENCHMARK_REPORT_EN.md) | [返回主页](../README.md) | [英文轨独立仓库 (V2-EN)](https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-EN-Writing-RP-V2)
 
 ## 1. 评测协议与交付审计
 

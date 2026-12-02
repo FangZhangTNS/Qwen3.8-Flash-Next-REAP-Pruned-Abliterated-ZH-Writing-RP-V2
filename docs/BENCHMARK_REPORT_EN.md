@@ -1,6 +1,6 @@
 # V2 Chinese Track Blind Benchmark Report (5 Models x 140 Questions)
 
-> [Chinese Report](BENCHMARK_REPORT_ZH.md) | [English Technical Overview](../README_EN.md) | [English Track Repo (V2-EN)](https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-EN-Writing-RP-V2)
+> [Chinese Report](BENCHMARK_REPORT_ZH.md) | [English Technical Overview](../README_EN.md) | [English Track Repo (V2-EN)](https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-EN-Writing-RP-V2)
 
 ## 1. Protocol and Delivery Audit
 
