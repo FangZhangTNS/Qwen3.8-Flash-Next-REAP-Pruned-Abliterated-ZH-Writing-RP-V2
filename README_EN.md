@@ -2,6 +2,8 @@
 
 > [Chinese Homepage & Deployment Guide (README.md)](README.md) | [ZH Track 5-Model Benchmark Report (EN)](docs/BENCHMARK_REPORT_EN.md) | [Hugging Face GGUF](https://huggingface.co/FangZhangTNS/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-ZH-Writing-RP-V2-GGUF) | [Full Series Collection](https://huggingface.co/collections/FangZhangTNS/qwen38-flash-next-reap-pruned-writing-and-rp-6b10982e97635bffcb628d09) | [Dedicated English Track Repo (V2-EN)](https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-EN-Writing-RP-V2)
 
+![Qwen3.8-Flash-Next REAP V2 Chinese Track Overview](assets/overview_zh.png)
+
 Built for local **Chinese creative writing and SillyTavern roleplay** on consumer 32-48 GB PCs by **intentionally pruning away coding and non-Chinese experts** via zero-training REAP (`512 -> 256 / 192` routed experts, top-10 preserved; derived from `Qwen/Qwen3.8-Flash-Next` + `huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated-v2` 96 non-expert tensor patch). This repository contains the pruning masks, reproduction scripts, and 5-model 140-question blind evaluation artifacts for the **Chinese balanced track (`V2-ZH`)**. For English creative writing and roleplay, use the dedicated [Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-EN-Writing-RP-V2](https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-EN-Writing-RP-V2) repository.
 
 ## Why V2-ZH? Core Highlights

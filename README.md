@@ -2,6 +2,8 @@
 
 > [English Technical Overview (README_EN.md)](README_EN.md) | [中文轨 5 模型盲评报告](docs/BENCHMARK_REPORT_ZH.md) | [Hugging Face GGUF](https://huggingface.co/FangZhangTNS/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-ZH-Writing-RP-V2-GGUF) | [系列模型合集](https://huggingface.co/collections/FangZhangTNS/qwen38-flash-next-reap-pruned-writing-and-rp-6b10982e97635bffcb628d09) | [English Track Repo (V2-EN)](https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-EN-Writing-RP-V2) | [V1 仓库（24G + 8G 显存适用）](https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP)
 
+![Qwen3.8-Flash-Next REAP V2 中文轨总览对比图](assets/overview_zh.png)
+
 专为家用 32G/48G 电脑本地跑**中文文学写作与酒馆（SillyTavern）角色扮演**打造的去审查、零训练 REAP 专家剪枝与全稠密保护量化发布仓库：**主动砍掉写代码能力与其他语种冗余专家**（`Qwen3.8-Flash-Next` 48 层，每层 512 路由专家 -> 剪枝至 **256** 或 **192** 专家，top-10 不变；底座为 `Qwen/Qwen3.8-Flash-Next` 叠加 `huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated-v2` 96 个非专家张量补丁）。
 
 与 V1 专注 24G+8G 纯中文写作/RP 不同，**V2 中文轨**按 **写作（35%）> RP（30%）> 世界知识（20%）> 逻辑推理（15%）** 四维均衡校准（独立英文轨见 [Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-EN-Writing-RP-V2](https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-EN-Writing-RP-V2)），把专家段压缩 50%–62.5%，面向 32G–64G 消费级电脑实现 3-bit/4-bit 高精度零落盘运行。
