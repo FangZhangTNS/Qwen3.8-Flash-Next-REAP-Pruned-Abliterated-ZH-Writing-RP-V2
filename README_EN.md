@@ -32,6 +32,22 @@ Built for local **Chinese creative writing and SillyTavern roleplay** on consume
 | **`V2-zh-k192-IQ4_XS`** | 1472 `[1417,1527]` | 1469 | 1370 | **1661** | 26.7% | 56.0% (**100.0%** / 21.4%) | 8.0% / 16.0% | 3 / 15 (1 / 0) |
 | **`V2-zh-k192-IQ3_S`** | 1481 `[1428,1537]` | 1470 | 1467 | **1595** | 26.7% | 48.0% (**100.0%** / 7.1%) | **0.0%** / 28.0% | 3 / 15 (**0 / 0**) |
 
+## Thinking Language, Character Cards & Lorebooks (Important)
+
+V2-ZH is a **Chinese-specialized pruned model** with non-Chinese routed experts heavily pruned. Switching into English inside `<think>` routes tokens into pruned subspaces and causes sharp logic degradation and repetition loops.
+
+- **Embedded template**: Enforces Simplified Chinese thinking across all reasoning modes (`xhigh / medium / low`) using pure thinking/reasoning wording (no `set`, `system`, `user`, or `write` phrases that break RP immersion).
+- **Character cards & lorebooks**: Must be written in Chinese; English character cards or lorebooks trigger cross-language thinking and degrade model capability substantially.
+- **Fallback prompt**: If the model still thinks in a foreign language, explicitly instruct it in your prompt to think strictly in Simplified Chinese.
+- **In-place upgrade for existing GGUFs (<0.1s, no re-download)**:
+  ```bash
+  python scripts/patch_gguf_cot_template.py \
+    --gguf ./Qwen3.8-Flash-Next-V2-zh-k256-IQ3_S.gguf \
+    --template templates/chat_template_zh.jinja \
+    --apply
+  ```
+  (Strata users should also copy `templates/chat_template_zh.jinja` over `pack/tokenizer/chat_template.jinja`.)
+
 ## License & Responsible Use
 
 Uniformly governed by **`Qwen Community License 1.0`** ([LICENSE](LICENSE); attribution in [NOTICE](NOTICE)). Derived from `Qwen/Qwen3.8-Flash-Next` + `huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated-v2` (96 non-expert tensors). Intended for local Chinese creative writing, roleplay, and model-compression research.

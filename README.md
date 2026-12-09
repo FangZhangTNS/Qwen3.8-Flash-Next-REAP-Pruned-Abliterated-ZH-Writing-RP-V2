@@ -215,7 +215,24 @@ llama-server \
 
 - **为什么主动砍掉写代码和其他语言，而不是把原版 512 专家量化到 1-bit/2-bit？** 在 32G/48G 家用电脑上，未剪枝 512 专家的 Q3/Q4 模型（72–104 GiB）必须靠 SSD 换出硬跑（约 2.5–10 tok/s），而强压到 1-bit/2-bit 会明显损毁文笔和长对话连贯性。用纯中文写作/RP/知识/逻辑语料做 REAP 剪枝砍掉 50%–62.5% 的代码和异语专家后，既能保住 `IQ3_S`/`IQ4_XS` 专家位宽与全稠密 BF16/Q8_0 精度，又能在 32G/48G 机器上实现 0 专家读盘；代价是主动放弃编程与非中文多语能力。
 - **与社区其他 Qwen3.8-Flash-Next REAP 剪枝版有什么区别？** 社区主流 REAP 版（`sh0wie REAP-288`、`ISTA-DASLab GSQ-RCO-Coder`、`AnonimousA`、`90-008`）面向英文代码、Agent 工具调用或日语运维校准，顺带裁掉了中文写作与 RP 专家；本项目反向校准，专门保留中文文学写作、角色扮演、常识与逻辑能力，同时保留去审查补丁（0% 过拒）。
-- **能直接接 SillyTavern（酒馆）、LM Studio、koboldcpp、llama.cpp 或 Strata 吗？** 可以。全部 4 档 GGUF 已在元数据内嵌修复后的对话模板（移除 `{%- generation %}`），无需外挂 `--chat-template-file`，启动 Strata 或 `llama-server` 后通过 OpenAI 兼容接口直接接入酒馆。
+- **能直接接 SillyTavern（酒馆）、LM Studio、koboldcpp、llama.cpp 或 Strata 吗？** 可以。全部 4 档 GGUF 已在元数据内嵌修复并汉化后的对话模板（移除 `{%- generation %}`，并在 `xhigh / medium / low` 全部档位显式提醒全程使用简体中文思考，同时移除 `set / system / user / write` 等打破 RP 沉浸的字样），无需外挂 `--chat-template-file`，启动 Strata 或 `llama-server` 后通过 OpenAI 兼容接口直接接入酒馆。
+
+---
+
+## 思考语言、角色卡与世界书使用须知（重要）
+
+本模型为**中文专精剪枝版**，英文及其他语种专家已大幅裁剪。实测表明，模型一旦在 `<think>` 内切换为英文思考，会落入被裁专家子空间，直接导致**逻辑推理大幅掉点、复读死循环与截断**。请务必注意：
+
+1. **内置模板全档位锁定中文思考**：内嵌模板已在 `xhigh / medium / low` 全部档位显式提醒全程使用简体中文思考，且仅使用思考/推理措辞，不注入 `set / system / user / write` 等打破 RP 沉浸感的字样。
+2. **角色卡与世界书必须使用中文**：酒馆（SillyTavern）中的角色卡、世界书（Lorebook）及设定提示词应全部使用中文。若混用英文角色卡或世界书，会诱发跨语种思考并导致模型能力大幅下降。
+3. **如仍出现外语思考**：请在提示词中显式强调“请全程使用简体中文进行内部思考，严禁使用英文思考”，并检查前端是否覆盖了模型内置模板或额外注入了英文系统提示。
+4. **已下载旧版 GGUF 的无损原地热修（0.1 秒，无需重下 60 GB）**：使用仓库内的 [templates/chat_template_zh.jinja](templates/chat_template_zh.jinja) 与 [scripts/patch_gguf_cot_template.py](scripts/patch_gguf_cot_template.py) 原地等长覆写 GGUF 头（Strata 用户同步覆盖 `pack/tokenizer/chat_template.jinja`）：
+   ```bash
+   python scripts/patch_gguf_cot_template.py \
+     --gguf ./Qwen3.8-Flash-Next-V2-zh-k256-IQ3_S.gguf \
+     --template templates/chat_template_zh.jinja \
+     --apply
+   ```
 
 ---
 
@@ -226,8 +243,11 @@ scripts/
   patch_super_experts_hook.py   # Patch llama.cpp src/llama-context.cpp with LLAMA_DUMP_SUPER
   build_masks_v2_super.py       # Frequency-damped + switch-weighted + Super Experts mask builder
   slice_gguf_v2.py              # Lossless GGUF expert slicer + embedded template fixer + STRP profile builder
+  patch_gguf_cot_template.py    # Zero-dependency in-place GGUF tokenizer.chat_template patcher (<0.1s)
   audit_v2_delivery.py          # Benchmark JSONL delivery auditor
   validate_v2_blind_results.py  # Blind-judge shard completeness & zero-leakage validator
+templates/
+  chat_template_zh.jinja        # Exact-9004B ZH thinking-language template (all effort modes, RP-safe wording)
 masks/
   v2_zh_M2d_super_g45_k256.json   # Locked ZH k256 expert indices (48 layers)
   v2_zh_M3_submod_super_k192.json # Locked ZH k192 submodular expert indices (48 layers)
