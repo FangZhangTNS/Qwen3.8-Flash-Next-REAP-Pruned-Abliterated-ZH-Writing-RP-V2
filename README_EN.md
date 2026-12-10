@@ -17,10 +17,10 @@ Built for local **Chinese creative writing and SillyTavern roleplay** on consume
 
 | Tier | Size | Experts | Strict 0-Spill Hardware Tier | SHA-256 |
 | --- | ---: | ---: | --- | --- |
-| `Qwen3.8-Flash-Next-V2-zh-k256-IQ4_XS.gguf` | 62.73 GiB | 256 | 64G+16G / 48G+24G / 64G+ Mac | `e63b1ca97e96bb4b5dbf0b721e694be72a3c2fe9ae1dfae97df35ba51441953d` |
-| `Qwen3.8-Flash-Next-V2-zh-k256-IQ3_S.gguf` | 59.55 GiB | 256 | 48G+16G (native Arena `2,011 t/s` prefill / `48.7-52.9 t/s` decode, 0 spill) | `4f70f0b862f0c5cd8ca2e626da43092da9c91f2c783b0115ff4a4e44376b39ef` |
-| `Qwen3.8-Flash-Next-V2-zh-k192-IQ4_XS.gguf` | 55.08 GiB | 192 | 48G+16G (Arena) / 32G+16G (`res20k`) | `d4a469c1c2761feba31361db152c6cecfe3ad77e3606717f3fafbed5d0971fb1` |
-| `Qwen3.8-Flash-Next-V2-zh-k192-IQ3_S.gguf` | 52.70 GiB | 192 | 32G+12G (262K+MTP) / 32G+8G (128K/64K no-MTP, `--spec 2`) / 48G+16G | `cecef84c81cfae29434a4831a5b8f0531f23da93a2d5c31e59dad927b17bf0bf` |
+| `Qwen3.8-Flash-Next-V2-zh-k256-IQ4_XS.gguf` | 62.73 GiB | 256 | 64G+16G / 48G+24G / 64G+ Mac | `199be83a8e7772b7615015952131ee30f0570ff99ebc6a6e4e0769e841b9dde7` |
+| `Qwen3.8-Flash-Next-V2-zh-k256-IQ3_S.gguf` | 59.55 GiB | 256 | 48G+16G (native Arena `2,011 t/s` prefill / `48.7-52.9 t/s` decode, 0 spill) | `9ec09697d9ac34369a6b47aeb1ce72c86cac539057ed8d8e0ba2222e12f1d378` |
+| `Qwen3.8-Flash-Next-V2-zh-k192-IQ4_XS.gguf` | 55.08 GiB | 192 | 48G+16G (Arena) / 32G+16G (`res20k`) | `502e62741852466b681a2ea7f4ff46eb8c2b9e4b4dd0a864d13c4c266ce043f1` |
+| `Qwen3.8-Flash-Next-V2-zh-k192-IQ3_S.gguf` | 52.70 GiB | 192 | 32G+12G (262K+MTP) / 32G+8G (128K/64K no-MTP, `--spec 2`) / 48G+16G | `a5e72126e8f10f4a4d85c507d65401ff456f9544f693ad8bc3e73dcb1fc6e563` |
 
 ## ZH Track 5-Model x 140-Question Blind Eval (Anchor `base_huihui512_iq4xs = 1500`)
 

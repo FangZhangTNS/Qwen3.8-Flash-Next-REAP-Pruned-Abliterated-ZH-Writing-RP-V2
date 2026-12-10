@@ -92,10 +92,10 @@
 
 | 档位 | 文件名 | 保留专家 | 总大小 | 专家段 | PLE 段 | 严格 0 落盘硬件门槛 | SHA-256 |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| `zh-k256-IQ4_XS`（旗舰 Q4） | `Qwen3.8-Flash-Next-V2-zh-k256-IQ4_XS.gguf` | 256 | 62.73 GiB | 30.47 GiB | 26.84 GiB | **64G+16G** / **48G+24G** / 64G+ Mac | `e63b1ca97e96bb4b5dbf0b721e694be72a3c2fe9ae1dfae97df35ba51441953d` |
-| **`zh-k256-IQ3_S`（48G 甜点）** | `Qwen3.8-Flash-Next-V2-zh-k256-IQ3_S.gguf` | 256 | 59.55 GiB | 27.30 GiB | 26.82 GiB | **48G+16G**（原生 Arena / Resident 均 0 落盘） | `4f70f0b862f0c5cd8ca2e626da43092da9c91f2c783b0115ff4a4e44376b39ef` |
-| `zh-k192-IQ4_XS`（高速 Q4） | `Qwen3.8-Flash-Next-V2-zh-k192-IQ4_XS.gguf` | 192 | 55.08 GiB | 22.85 GiB | 26.84 GiB | **48G+16G**（原生 Arena）/ **32G+16G**（`res20k`） | `d4a469c1c2761feba31361db152c6cecfe3ad77e3606717f3fafbed5d0971fb1` |
-| `zh-k192-IQ3_S`（32G 甜点） | `Qwen3.8-Flash-Next-V2-zh-k192-IQ3_S.gguf` | 192 | 52.70 GiB | 20.47 GiB | 26.84 GiB | **32G+12G**（262K 开 MTP）/ **32G+8G**（128K/64K 关 MTP）/ **48G+16G** | `cecef84c81cfae29434a4831a5b8f0531f23da93a2d5c31e59dad927b17bf0bf` |
+| `zh-k256-IQ4_XS`（旗舰 Q4） | `Qwen3.8-Flash-Next-V2-zh-k256-IQ4_XS.gguf` | 256 | 62.73 GiB | 30.47 GiB | 26.84 GiB | **64G+16G** / **48G+24G** / 64G+ Mac | `199be83a8e7772b7615015952131ee30f0570ff99ebc6a6e4e0769e841b9dde7` |
+| **`zh-k256-IQ3_S`（48G 甜点）** | `Qwen3.8-Flash-Next-V2-zh-k256-IQ3_S.gguf` | 256 | 59.55 GiB | 27.30 GiB | 26.82 GiB | **48G+16G**（原生 Arena / Resident 均 0 落盘） | `9ec09697d9ac34369a6b47aeb1ce72c86cac539057ed8d8e0ba2222e12f1d378` |
+| `zh-k192-IQ4_XS`（高速 Q4） | `Qwen3.8-Flash-Next-V2-zh-k192-IQ4_XS.gguf` | 192 | 55.08 GiB | 22.85 GiB | 26.84 GiB | **48G+16G**（原生 Arena）/ **32G+16G**（`res20k`） | `502e62741852466b681a2ea7f4ff46eb8c2b9e4b4dd0a864d13c4c266ce043f1` |
+| `zh-k192-IQ3_S`（32G 甜点） | `Qwen3.8-Flash-Next-V2-zh-k192-IQ3_S.gguf` | 192 | 52.70 GiB | 20.47 GiB | 26.84 GiB | **32G+12G**（262K 开 MTP）/ **32G+8G**（128K/64K 关 MTP）/ **48G+16G** | `a5e72126e8f10f4a4d85c507d65401ff456f9544f693ad8bc3e73dcb1fc6e563` |
 | 视觉投影器 | `mmproj-Qwen3.8-Flash-Next-BF16.gguf` | — | 0.85 GiB | — | — | 可选多模态 | `2e788f8c511d8093c7b43cb87b2fd7e14228340318057f8fb20c86df2efe2355` |
 | STRP 热度表（k256） | `expert-profile-zh-k256.bin` | 256 | 96 KiB | — | — | Strata 专用（`k256` 两档共用） | `51b21f3578c7f0beb6f521e055f0b72c9fb81d2050f40f5cd1cc26fc9e4d985d` |
 | STRP 热度表（k192） | `expert-profile-zh-k192.bin` | 192 | 72 KiB | — | — | Strata 专用（`k192` 两档共用） | `74ac96907c7b5598b3f80efd3812828d5135df598513bd9ee2e81fad70a42445` |
